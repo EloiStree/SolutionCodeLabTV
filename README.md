@@ -1,10 +1,12 @@
-# Solution Code Lab TV
+Solution Code Lab TV
 
-You can find an application to learn coding concept:
+You can find an application for learning coding concepts here:
 https://github.com/EloiStree/SolutionCodeLabTV
 
-And the exercise information here:
+You can find the exercise information here:
 https://github.com/EloiStree/WikiCodeLabTV
 
-But as a developer, teacher, I need to provide solution to stress test my workshop.
-That is the topic of this repository.
+As a developer and teacher, I need to provide solutions to stress-test my workshops.
+That is the purpose of this repository.
+
+This is the stable version. Check the branches for other languages.
