@@ -1,0 +1,63 @@
+# Cargo build artifacts
+/target/
+Cargo.lock
+
+# Rust backup files
+**/*.rs.bk
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.iml
+.project
+.classpath
+.c9/
+*.sublime-workspace
+*.sublime-project
+.settings/
+.netbeans/
+
+# macOS specific
+.AppleDouble
+.LSOverride
+._*
+
+# Windows specific
+*.exe
+*.pdb
+
+# Development environment
+.env
+.env.local
+*.log
+
+# Test coverage
+*.profraw
+*.profdata
+/coverage/
+*.lcov
+
+# Clippy/Rust linting
+.clippy-report.txt
+
+# Build output
+*.d
+*.o
+*.so
+*.dylib
+*.rlib
+
+# IDE generated files
+.vscode-settings.json
+launch.json
+settings.json
+extensions.json
+
+# OS temporary files
+.DS_Store
+Thumbs.db
