@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cbjnvmobnis00"]
+
+[ext_resource type="Script" uid="uid://wrgbdp5g6v0s" path="res://_/levels/all_levels_in_one_menu/script/abstract/lab_tv_button_to_submit_abstract.gd" id="1_myh2u"]
+
+[node name="Panel Submit Button" type="Button" unique_id=317167664]
+custom_minimum_size = Vector2(0, 30)
+custom_maximum_size = Vector2(-1, 80)
+anchors_preset = -1
+anchor_right = 0.407
+anchor_bottom = 0.046000004
+offset_bottom = 0.19199753
+size_flags_horizontal = 19
+size_flags_vertical = 19
+script = ExtResource("1_myh2u")
+metadata/_custom_type_script = "uid://wrgbdp5g6v0s"
