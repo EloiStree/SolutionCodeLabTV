@@ -3,7 +3,7 @@ extends LabTvSolutionAbstractSubmitNode
 
 
 @export var _sender: LabTvSendBytesToUdpTarget
-@export var _time_to_wait: float = 0.3
+@export var _time_to_wait: float = 1.0
 
 func wait(time: float) -> void:
 	await get_tree().create_timer(time).timeout
@@ -15,24 +15,24 @@ func wait_a_bit() -> void:
 
 func submit_solution() -> void:
 	print("Submitting solution for LabTvSolutionLevel0002")
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b00000000]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b10000000]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b01000000]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b00100000]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b00010000]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b00001000]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b00000100]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b00000010]))
-	await wait_a_bit()
-	_sender.send_bytes_to_target(PackedByteArray([0b00000001]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b00000000]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b10000000]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b01000000]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b00100000]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b00010000]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b00001000]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b00000100]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b00000010]))
+	# await wait_a_bit()
+	# _sender.send_bytes_to_target(PackedByteArray([0b00000001]))
 
 	await wait_a_bit() # .
 	_sender.send_bytes_to_target(PackedByteArray([0b00000001]))
@@ -53,10 +53,10 @@ func submit_solution() -> void:
 	await wait_a_bit() # 6
 	_sender.send_bytes_to_target(PackedByteArray([0b10111110]))
 	await wait_a_bit() # 7
-	_sender.send_bytes_to_target(PackedByteArray([0b10001100]))
+	_sender.send_bytes_to_target(PackedByteArray([0b11100000]))
 	await wait_a_bit() # 8
 	_sender.send_bytes_to_target(PackedByteArray([0b11111110]))
 	await wait_a_bit() # 9
-	_sender.send_bytes_to_target(PackedByteArray([0b11110111]))
+	_sender.send_bytes_to_target(PackedByteArray([0b11110110]))
 	await wait_a_bit() # 10
 	
