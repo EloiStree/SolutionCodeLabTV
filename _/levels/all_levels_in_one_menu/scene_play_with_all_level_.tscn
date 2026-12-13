@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://d5hlp3i0w3j5" path="res://_/script/lab_tv_send_bytes_to_udp_target.gd" id="1_8n5ic"]
 [ext_resource type="PackedScene" uid="uid://cbjnvmobnis00" path="res://_/levels/all_levels_in_one_menu/scene/prefab/prefab_panel_submit_button.tscn" id="2_ry4hi"]
 [ext_resource type="Script" uid="uid://cri2lbp3iwu3w" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0000.gd" id="3_4sg1o"]
+[ext_resource type="Script" uid="uid://bi3bl0354b48l" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_two_bytes.gd" id="3_ebua0"]
 [ext_resource type="Script" uid="uid://dlotic8aq4e1a" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0001.gd" id="4_4sg1o"]
+[ext_resource type="Script" uid="uid://d05aaw70ehwsx" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_three_bytes.gd" id="4_l8was"]
+[ext_resource type="Script" uid="uid://dbas3p66scekg" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_four_bytes.gd" id="5_r0qu2"]
 [ext_resource type="Script" uid="uid://dolp1vjklpax" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0002.gd" id="5_ypksl"]
 [ext_resource type="Script" uid="uid://bpgeetj8ea36f" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0003.gd" id="6_18x3p"]
 [ext_resource type="Script" uid="uid://btv5humx8r64r" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_slider_to_byte.gd" id="7_2edm7"]
+[ext_resource type="Script" uid="uid://boj048wbj531y" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0004.gd" id="8_2jj02"]
 
 [node name="ScenePlayWithAllLevel" type="Control" unique_id=2041013527]
 layout_mode = 3
@@ -67,15 +71,106 @@ layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 17
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer" unique_id=1224275348]
+[node name="HBoxContainer1" type="HBoxContainer" parent="VBoxContainer" unique_id=1205796433]
 layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer1" unique_id=1224275348]
+layout_mode = 2
+size_flags_horizontal = 19
 max_value = 1.0
 step = 0.001
 
-[node name="LabTvSliderToByte" type="Node" parent="VBoxContainer/HSlider" unique_id=2071202964 node_paths=PackedStringArray("_slider")]
+[node name="LabTvSliderToByte" type="Node" parent="VBoxContainer/HBoxContainer1/HSlider" unique_id=2071202964 node_paths=PackedStringArray("_slider")]
 script = ExtResource("7_2edm7")
 _slider = NodePath("..")
 metadata/_custom_type_script = "uid://btv5humx8r64r"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1194626457]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=986353352]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=1600420970]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToTwoByteArray" type="Node" parent="VBoxContainer/HBoxContainer2" unique_id=1842444566 node_paths=PackedStringArray("_slider_0", "_slider_1")]
+script = ExtResource("3_ebua0")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=1800230871]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer3" unique_id=5705186]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer3" unique_id=1483267595]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider3" type="HSlider" parent="VBoxContainer/HBoxContainer3" unique_id=1007897272]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToThreeByteArray" type="Node" parent="VBoxContainer/HBoxContainer3" unique_id=391849041 node_paths=PackedStringArray("_slider_0", "_slider_1", "_slider_2")]
+script = ExtResource("4_l8was")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+_slider_2 = NodePath("../HSlider3")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer" unique_id=129483149]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1086020610]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1653404078]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider3" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1000699018]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider4" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1506256102]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToFourByteArray" type="Node" parent="VBoxContainer/HBoxContainer4" unique_id=294024875 node_paths=PackedStringArray("_slider_0", "_slider_1", "_slider_2", "_slider_3")]
+script = ExtResource("5_r0qu2")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+_slider_2 = NodePath("../HSlider3")
+_slider_3 = NodePath("../HSlider4")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1327917558]
 layout_mode = 2
@@ -119,9 +214,23 @@ script = ExtResource("6_18x3p")
 _sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
 metadata/_custom_type_script = "uid://bpgeetj8ea36f"
 
-[connection signal="on_byte_value_changed" from="VBoxContainer/HSlider/LabTvSliderToByte" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[node name="Panel Submit Button 0004" parent="VBoxContainer/HBoxContainer" unique_id=645862799 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0004"
+_submit_node = NodePath("LabTvSolutionLevel0004")
+
+[node name="LabTvSolutionLevel0004" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0004" unique_id=1088195300 node_paths=PackedStringArray("_sender")]
+script = ExtResource("8_2jj02")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+metadata/_custom_type_script = "uid://boj048wbj531y"
+
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer1/HSlider/LabTvSliderToByte" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer2/LabTvSlidersToTwoByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer3/LabTvSlidersToThreeByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer4/LabTvSlidersToFourByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0000"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0001"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0002"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0003"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0004"]

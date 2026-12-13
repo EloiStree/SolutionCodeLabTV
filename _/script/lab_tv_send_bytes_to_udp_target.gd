@@ -37,6 +37,8 @@ func set_target_and_port(ipv4: String = "", port: int = -1) -> void:
 			% [_target_ipv4, _target_port, error_string(error)]
 		)
 
+func send_a_byte_to_target(value: int) -> void:
+	send_bytes_to_target(PackedByteArray([value & 0xFF]))
 
 func send_bytes_to_target(bytes: PackedByteArray) -> void:
 	var error := _udp.put_packet(bytes)
