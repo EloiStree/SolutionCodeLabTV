@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dbas3p66scekg" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_four_bytes.gd" id="5_r0qu2"]
 [ext_resource type="Script" uid="uid://dolp1vjklpax" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0002.gd" id="5_ypksl"]
 [ext_resource type="Script" uid="uid://bpgeetj8ea36f" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0003.gd" id="6_18x3p"]
+[ext_resource type="Script" uid="uid://barnb8f0qmxhf" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_eight_bytes.gd" id="6_l8was"]
 [ext_resource type="Script" uid="uid://btv5humx8r64r" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_slider_to_byte.gd" id="7_2edm7"]
 [ext_resource type="Script" uid="uid://boj048wbj531y" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0004.gd" id="8_2jj02"]
 
@@ -172,6 +173,71 @@ _slider_1 = NodePath("../HSlider2")
 _slider_2 = NodePath("../HSlider3")
 _slider_3 = NodePath("../HSlider4")
 
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer" unique_id=1842925086]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=981056222]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=225906020]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider3" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=937100977]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider4" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1609829806]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider5" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=2077195724]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider6" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1852678014]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider7" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1815267061]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider8" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1696306412]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToEightByteArray" type="Node" parent="VBoxContainer/HBoxContainer5" unique_id=1184482070 node_paths=PackedStringArray("_slider_0", "_slider_1", "_slider_2", "_slider_3", "_slider_4", "_slider_5", "_slider_6", "_slider_7")]
+script = ExtResource("6_l8was")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+_slider_2 = NodePath("../HSlider3")
+_slider_3 = NodePath("../HSlider4")
+_slider_4 = NodePath("../HSlider5")
+_slider_5 = NodePath("../HSlider6")
+_slider_6 = NodePath("../HSlider7")
+_slider_7 = NodePath("../HSlider8")
+metadata/_custom_type_script = "uid://barnb8f0qmxhf"
+
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1327917558]
 layout_mode = 2
 
@@ -228,6 +294,7 @@ metadata/_custom_type_script = "uid://boj048wbj531y"
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer2/LabTvSlidersToTwoByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer3/LabTvSlidersToThreeByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer4/LabTvSlidersToFourByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer5/LabTvSlidersToEightByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0000"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0001"]
