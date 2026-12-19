@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://btv5humx8r64r" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_slider_to_byte.gd" id="7_2edm7"]
 [ext_resource type="Script" uid="uid://boj048wbj531y" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0004.gd" id="8_2jj02"]
 [ext_resource type="Script" uid="uid://b04i4iwwsxmrm" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0007.gd" id="13_r0qu2"]
+[ext_resource type="Script" uid="uid://cwqya1ovnjhxy" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0008.gd" id="14_bwt5e"]
+[ext_resource type="Script" uid="uid://bfs156j8emlbo" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_text_to_packed_byte_array_left_right.gd" id="15_yc4dd"]
 
 [node name="ScenePlayWithAllLevel" type="Control" unique_id=2041013527]
 layout_mode = 3
@@ -300,11 +302,52 @@ _submit_node = NodePath("LabTvSolutionLevel0007")
 script = ExtResource("13_r0qu2")
 _sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
 
+[node name="Panel Submit Button 0008" parent="VBoxContainer/HBoxContainer" unique_id=151085361 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0008"
+_submit_node = NodePath("LabTvSolutionLevel0008")
+
+[node name="LabTvSolutionLevel0008" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0008" unique_id=932013228 node_paths=PackedStringArray("_sender")]
+script = ExtResource("14_bwt5e")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer" unique_id=1371050390]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/HBoxContainer6" unique_id=1905037367]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+placeholder_text = "Enter 1 and 0"
+
+[node name="LabTvTextToPackedByteArrayLeftRight" type="Node" parent="VBoxContainer/HBoxContainer6/TextEdit" unique_id=1342612514 node_paths=PackedStringArray("_text_edit", "_button_submit")]
+script = ExtResource("15_yc4dd")
+_text_edit = [NodePath("..")]
+_button_submit = NodePath("../Button")
+metadata/_custom_type_script = "uid://bfs156j8emlbo"
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer6/TextEdit" unique_id=2130982756]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8921389
+anchor_top = 0.6400001
+anchor_right = 0.9991319
+anchor_bottom = 0.95000017
+offset_left = 0.25598145
+offset_right = -1.0
+offset_bottom = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+text = "Push"
+metadata/_edit_use_anchors_ = true
+
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer1/HSlider/LabTvSliderToByte" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer2/LabTvSlidersToTwoByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer3/LabTvSlidersToThreeByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer4/LabTvSlidersToFourByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer5/LabTvSlidersToEightByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_parsed_text_to_packed_byte_array" from="VBoxContainer/HBoxContainer6/TextEdit/LabTvTextToPackedByteArrayLeftRight" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0000"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0001"]
@@ -312,3 +355,4 @@ _sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0003"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0004"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0007"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0008"]

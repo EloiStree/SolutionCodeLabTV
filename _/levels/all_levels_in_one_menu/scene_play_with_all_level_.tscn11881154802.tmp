@@ -1,0 +1,358 @@
+[gd_scene format=3 uid="uid://prw1p1uxcc6r"]
+
+[ext_resource type="Script" uid="uid://d5hlp3i0w3j5" path="res://_/script/lab_tv_send_bytes_to_udp_target.gd" id="1_8n5ic"]
+[ext_resource type="PackedScene" uid="uid://cbjnvmobnis00" path="res://_/levels/all_levels_in_one_menu/scene/prefab/prefab_panel_submit_button.tscn" id="2_ry4hi"]
+[ext_resource type="Script" uid="uid://cri2lbp3iwu3w" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0000.gd" id="3_4sg1o"]
+[ext_resource type="Script" uid="uid://bi3bl0354b48l" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_two_bytes.gd" id="3_ebua0"]
+[ext_resource type="Script" uid="uid://dlotic8aq4e1a" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0001.gd" id="4_4sg1o"]
+[ext_resource type="Script" uid="uid://d05aaw70ehwsx" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_three_bytes.gd" id="4_l8was"]
+[ext_resource type="Script" uid="uid://dbas3p66scekg" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_four_bytes.gd" id="5_r0qu2"]
+[ext_resource type="Script" uid="uid://dolp1vjklpax" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0002.gd" id="5_ypksl"]
+[ext_resource type="Script" uid="uid://bpgeetj8ea36f" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0003.gd" id="6_18x3p"]
+[ext_resource type="Script" uid="uid://barnb8f0qmxhf" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_sliders_to_eight_bytes.gd" id="6_l8was"]
+[ext_resource type="Script" uid="uid://btv5humx8r64r" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_slider_to_byte.gd" id="7_2edm7"]
+[ext_resource type="Script" uid="uid://boj048wbj531y" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0004.gd" id="8_2jj02"]
+[ext_resource type="Script" uid="uid://b04i4iwwsxmrm" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0007.gd" id="13_r0qu2"]
+[ext_resource type="Script" uid="uid://cwqya1ovnjhxy" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0008.gd" id="14_bwt5e"]
+[ext_resource type="Script" uid="uid://bfs156j8emlbo" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_text_to_packed_byte_array_left_right.gd" id="15_yc4dd"]
+
+[node name="ScenePlayWithAllLevel" type="Control" unique_id=2041013527]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabTvSendBytesToUdpTarget" type="Node" parent="." unique_id=1088238351]
+script = ExtResource("1_8n5ic")
+_target_ipv4 = "192.168.178.66"
+metadata/_custom_type_script = "uid://d5hlp3i0w3j5"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=715596709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1408115605]
+layout_mode = 2
+text = "Target device to send solution to : "
+
+[node name="Panel Aim Device" type="Panel" parent="VBoxContainer" unique_id=227152766]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel Aim Device" unique_id=35044300]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label IPV4" type="Label" parent="VBoxContainer/Panel Aim Device/HBoxContainer" unique_id=769379706]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 20
+text = "IPV4"
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/Panel Aim Device/HBoxContainer" unique_id=566258497]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+
+[node name="Label Port" type="Label" parent="VBoxContainer/Panel Aim Device/HBoxContainer" unique_id=1296704011]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 20
+text = "Port"
+
+[node name="LineEdit2" type="LineEdit" parent="VBoxContainer/Panel Aim Device/HBoxContainer" unique_id=442954014]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+
+[node name="HBoxContainer1" type="HBoxContainer" parent="VBoxContainer" unique_id=1205796433]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer1" unique_id=1224275348]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSliderToByte" type="Node" parent="VBoxContainer/HBoxContainer1/HSlider" unique_id=2071202964 node_paths=PackedStringArray("_slider")]
+script = ExtResource("7_2edm7")
+_slider = NodePath("..")
+metadata/_custom_type_script = "uid://btv5humx8r64r"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1194626457]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=986353352]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=1600420970]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToTwoByteArray" type="Node" parent="VBoxContainer/HBoxContainer2" unique_id=1842444566 node_paths=PackedStringArray("_slider_0", "_slider_1")]
+script = ExtResource("3_ebua0")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=1800230871]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer3" unique_id=5705186]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer3" unique_id=1483267595]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider3" type="HSlider" parent="VBoxContainer/HBoxContainer3" unique_id=1007897272]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToThreeByteArray" type="Node" parent="VBoxContainer/HBoxContainer3" unique_id=391849041 node_paths=PackedStringArray("_slider_0", "_slider_1", "_slider_2")]
+script = ExtResource("4_l8was")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+_slider_2 = NodePath("../HSlider3")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer" unique_id=129483149]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1086020610]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1653404078]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider3" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1000699018]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider4" type="HSlider" parent="VBoxContainer/HBoxContainer4" unique_id=1506256102]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToFourByteArray" type="Node" parent="VBoxContainer/HBoxContainer4" unique_id=294024875 node_paths=PackedStringArray("_slider_0", "_slider_1", "_slider_2", "_slider_3")]
+script = ExtResource("5_r0qu2")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+_slider_2 = NodePath("../HSlider3")
+_slider_3 = NodePath("../HSlider4")
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer" unique_id=1842925086]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=981056222]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=225906020]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider3" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=937100977]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider4" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1609829806]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider5" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=2077195724]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider6" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1852678014]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider7" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1815267061]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="HSlider8" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1696306412]
+layout_mode = 2
+size_flags_horizontal = 19
+max_value = 1.0
+step = 0.001
+
+[node name="LabTvSlidersToEightByteArray" type="Node" parent="VBoxContainer/HBoxContainer5" unique_id=1184482070 node_paths=PackedStringArray("_slider_0", "_slider_1", "_slider_2", "_slider_3", "_slider_4", "_slider_5", "_slider_6", "_slider_7")]
+script = ExtResource("6_l8was")
+_slider_0 = NodePath("../HSlider")
+_slider_1 = NodePath("../HSlider2")
+_slider_2 = NodePath("../HSlider3")
+_slider_3 = NodePath("../HSlider4")
+_slider_4 = NodePath("../HSlider5")
+_slider_5 = NodePath("../HSlider6")
+_slider_6 = NodePath("../HSlider7")
+_slider_7 = NodePath("../HSlider8")
+metadata/_custom_type_script = "uid://barnb8f0qmxhf"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1327917558]
+layout_mode = 2
+
+[node name="Panel Submit Button 0000" parent="VBoxContainer/HBoxContainer" unique_id=141451124 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_submit_node = NodePath("LabTvSolutionLevel0000")
+
+[node name="LabTvSolutionLevel0000" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0000" unique_id=389750274 node_paths=PackedStringArray("_sender")]
+script = ExtResource("3_4sg1o")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+metadata/_custom_type_script = "uid://cri2lbp3iwu3w"
+
+[node name="Panel Submit Button 0001" parent="VBoxContainer/HBoxContainer" unique_id=595030683 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0001"
+_submit_node = NodePath("LabTvSolutionLevel0001")
+
+[node name="LabTvSolutionLevel0001" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0001" unique_id=1521506267 node_paths=PackedStringArray("_sender")]
+script = ExtResource("4_4sg1o")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+metadata/_custom_type_script = "uid://dlotic8aq4e1a"
+
+[node name="Panel Submit Button 0002" parent="VBoxContainer/HBoxContainer" unique_id=317167664 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0002"
+_submit_node = NodePath("LabTvSolutionLevel0002")
+
+[node name="LabTvSolutionLevel0002" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0002" unique_id=1633106561 node_paths=PackedStringArray("_sender")]
+script = ExtResource("5_ypksl")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+metadata/_custom_type_script = "uid://dolp1vjklpax"
+
+[node name="Panel Submit Button 0003" parent="VBoxContainer/HBoxContainer" unique_id=336957892 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0003"
+_submit_node = NodePath("LabTvSolutionLevel0003")
+
+[node name="LabTvSolutionLevel0003" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0003" unique_id=788095402 node_paths=PackedStringArray("_sender")]
+script = ExtResource("6_18x3p")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+metadata/_custom_type_script = "uid://bpgeetj8ea36f"
+
+[node name="Panel Submit Button 0004" parent="VBoxContainer/HBoxContainer" unique_id=645862799 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0004"
+_submit_node = NodePath("LabTvSolutionLevel0004")
+
+[node name="LabTvSolutionLevel0004" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0004" unique_id=1088195300 node_paths=PackedStringArray("_sender")]
+script = ExtResource("8_2jj02")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+metadata/_custom_type_script = "uid://boj048wbj531y"
+
+[node name="Panel Submit Button 0007" parent="VBoxContainer/HBoxContainer" unique_id=216958455 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0007"
+_submit_node = NodePath("LabTvSolutionLevel0007")
+
+[node name="LabTvSolutionLevel0007" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0007" unique_id=400007372 node_paths=PackedStringArray("_sender")]
+script = ExtResource("13_r0qu2")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+
+[node name="Panel Submit Button 0008" parent="VBoxContainer/HBoxContainer" unique_id=151085361 node_paths=PackedStringArray("_submit_node") instance=ExtResource("2_ry4hi")]
+layout_mode = 2
+_button_name = "Level 0008"
+_submit_node = NodePath("LabTvSolutionLevel0008")
+
+[node name="LabTvSolutionLevel0008" type="Node" parent="VBoxContainer/HBoxContainer/Panel Submit Button 0008" unique_id=932013228 node_paths=PackedStringArray("_sender")]
+script = ExtResource("14_bwt5e")
+_sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer" unique_id=1371050390]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/HBoxContainer6" unique_id=1905037367]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+placeholder_text = "Enter 1 and 0"
+
+[node name="LabTvTextToPackedByteArrayLeftRight" type="Node" parent="VBoxContainer/HBoxContainer6/TextEdit" unique_id=1342612514 node_paths=PackedStringArray("_text_edit", "_button_submit")]
+script = ExtResource("15_yc4dd")
+_text_edit = [NodePath("..")]
+_button_submit = NodePath("../Button")
+metadata/_custom_type_script = "uid://bfs156j8emlbo"
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer6/TextEdit" unique_id=2130982756]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8921389
+anchor_top = 0.6400001
+anchor_right = 0.9991319
+anchor_bottom = 0.95000017
+offset_left = 0.25598145
+offset_right = -1.0
+offset_bottom = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+text = "Push"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer1/HSlider/LabTvSliderToByte" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer2/LabTvSlidersToTwoByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer3/LabTvSlidersToThreeByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer4/LabTvSlidersToFourByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer5/LabTvSlidersToEightByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_parsed_text_to_packed_byte_array" from="VBoxContainer/HBoxContainer6/TextEdit/LabTvTextToPackedByteArrayLeftRight" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0000"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0001"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0002"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0003"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0004"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0007"]
+[editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0008"]
