@@ -66,7 +66,7 @@ func submit_solution() -> void:
 			await await_for_seconds(count_down)
 		count_down -= 0.05
 
-	for x in range(300):
+	for x in range(15):
 		var what_to_send: String = ""
 		for j in range(solution_lines.size()):
 			what_to_send = ""
