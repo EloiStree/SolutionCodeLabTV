@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bfs156j8emlbo" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_text_to_packed_byte_array_left_right.gd" id="15_yc4dd"]
 [ext_resource type="Script" uid="uid://bgb0468frv3an" path="res://_/levels/all_levels_in_one_menu/script/lab_tv_solution_level_0009.gd" id="17_waeyh"]
 [ext_resource type="Script" uid="uid://c8xpjbqj77o0q" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_text_to_packed_byte_array_as_utf8.gd" id="20_rk5yh"]
+[ext_resource type="Script" uid="uid://c12npg2y51new" path="res://_/levels/all_levels_in_one_menu/script/for_fun/lab_tv_send_text_edit_at_button_click.gd" id="21_0iy5a"]
 
 [node name="ScenePlayWithAllLevel" type="Control" unique_id=2041013527]
 layout_mode = 3
@@ -32,7 +33,6 @@ grow_vertical = 2
 [node name="LabTvSendBytesToUdpTarget" type="Node" parent="." unique_id=1088238351]
 script = ExtResource("1_8n5ic")
 _target_ipv4 = "192.168.178.66"
-_target_port = null
 metadata/_custom_type_script = "uid://d5hlp3i0w3j5"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=715596709]
@@ -359,6 +359,36 @@ _submit_node = NodePath("LabTvSolutionLevel0019")
 script = ExtResource("15_a2o0i")
 _sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
 
+[node name="HBoxContainer09" type="HBoxContainer" parent="VBoxContainer" unique_id=696375601]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="TextEdit2" type="TextEdit" parent="VBoxContainer/HBoxContainer09" unique_id=18579392]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+placeholder_text = "Enter text to parse as UTF8"
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer09/TextEdit2" unique_id=1164832266]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8921389
+anchor_top = 0.6400001
+anchor_right = 0.9991319
+anchor_bottom = 0.95000017
+offset_left = 0.25598145
+offset_right = -1.0
+offset_bottom = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+text = "Push"
+metadata/_edit_use_anchors_ = true
+
+[node name="LabTvTextToPackedByteArrayAsUtf8" type="Node" parent="VBoxContainer/HBoxContainer09/TextEdit2" unique_id=1507221131 node_paths=PackedStringArray("_text_edit", "_button_submit")]
+script = ExtResource("20_rk5yh")
+_text_edit = [NodePath("..")]
+_button_submit = NodePath("../Button")
+
 [node name="HBoxContainer6" type="HBoxContainer" parent="VBoxContainer" unique_id=1371050390]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
@@ -398,17 +428,23 @@ offset_right = 1024.0
 offset_bottom = 100.0
 placeholder_text = "Size "
 
-[node name="HBoxContainer8" type="HBoxContainer" parent="VBoxContainer" unique_id=1436446023]
+[node name="HBoxContainer10" type="HBoxContainer" parent="VBoxContainer" unique_id=1005583979]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
-[node name="TextEdit" type="TextEdit" parent="VBoxContainer/HBoxContainer8" unique_id=18579392]
+[node name="TextEdit3 09" type="TextEdit" parent="VBoxContainer/HBoxContainer10" unique_id=636545577]
 layout_mode = 2
 size_flags_horizontal = 19
 size_flags_vertical = 17
-placeholder_text = "Enter text to parse as UTF8"
+placeholder_text = "Enter 0 and 9"
 
-[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer8/TextEdit" unique_id=1164832266]
+[node name="LabTvSendTextEditAtButtonClick" type="Node" parent="VBoxContainer/HBoxContainer10/TextEdit3 09" unique_id=348157518 node_paths=PackedStringArray("_text_edit_to_send", "_button_to_click")]
+script = ExtResource("21_0iy5a")
+_text_edit_to_send = NodePath("..")
+_button_to_click = NodePath("../Button09")
+metadata/_custom_type_script = "uid://c12npg2y51new"
+
+[node name="Button09" type="Button" parent="VBoxContainer/HBoxContainer10/TextEdit3 09" unique_id=800169980]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.8921389
@@ -423,10 +459,32 @@ grow_vertical = 2
 text = "Push"
 metadata/_edit_use_anchors_ = true
 
-[node name="LabTvTextToPackedByteArrayAsUtf8" type="Node" parent="VBoxContainer/HBoxContainer8/TextEdit" unique_id=1507221131 node_paths=PackedStringArray("_text_edit", "_button_submit")]
-script = ExtResource("20_rk5yh")
-_text_edit = [NodePath("..")]
-_button_submit = NodePath("../Button")
+[node name="TextEditRGB" type="TextEdit" parent="VBoxContainer/HBoxContainer10" unique_id=1215390528]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+placeholder_text = "Enter rgb cyp 01 2-9"
+
+[node name="LabTvSendTextEditAtButtonClick2" type="Node" parent="VBoxContainer/HBoxContainer10/TextEditRGB" unique_id=1949690323 node_paths=PackedStringArray("_text_edit_to_send", "_button_to_click")]
+script = ExtResource("21_0iy5a")
+_text_edit_to_send = NodePath("..")
+_button_to_click = NodePath("../ButtonRGB")
+metadata/_custom_type_script = "uid://c12npg2y51new"
+
+[node name="ButtonRGB" type="Button" parent="VBoxContainer/HBoxContainer10/TextEditRGB" unique_id=181457473]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8921389
+anchor_top = 0.6400001
+anchor_right = 0.9991319
+anchor_bottom = 0.95000017
+offset_left = 0.25598145
+offset_right = -1.0
+offset_bottom = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+text = "Push"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="text_changed" from="VBoxContainer/Panel Aim Device/HBoxContainer/LineEdit" to="LabTvSendBytesToUdpTarget" method="set_target_ipv4"]
 [connection signal="text_changed" from="VBoxContainer/Panel Aim Device/HBoxContainer/LineEdit2" to="LabTvSendBytesToUdpTarget" method="set_target_port_from_string"]
@@ -435,9 +493,11 @@ _button_submit = NodePath("../Button")
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer3/LabTvSlidersToThreeByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer4/LabTvSlidersToFourByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer5/LabTvSlidersToEightByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_parsed_text_to_packed_byte_array" from="VBoxContainer/HBoxContainer09/TextEdit2/LabTvTextToPackedByteArrayAsUtf8" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_parsed_text_to_packed_byte_array" from="VBoxContainer/HBoxContainer6/TextEdit/LabTvTextToPackedByteArrayLeftRight" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="text_changed" from="VBoxContainer/HBoxContainer6/TextEdit/LineEdit" to="VBoxContainer/HBoxContainer6/TextEdit/LabTvTextToPackedByteArrayLeftRight" method="set_size_of_array_wanted_from_string"]
-[connection signal="on_parsed_text_to_packed_byte_array" from="VBoxContainer/HBoxContainer8/TextEdit/LabTvTextToPackedByteArrayAsUtf8" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="on_text_submitted" from="VBoxContainer/HBoxContainer10/TextEdit3 09/LabTvSendTextEditAtButtonClick" to="LabTvSendBytesToUdpTarget" method="send_text_image_as_bytes_from_09"]
+[connection signal="on_text_submitted" from="VBoxContainer/HBoxContainer10/TextEditRGB/LabTvSendTextEditAtButtonClick2" to="LabTvSendBytesToUdpTarget" method="send_text_image_as_bytes_from_rgbycp01"]
 
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0000"]
 [editable path="VBoxContainer/HBoxContainer/Panel Submit Button 0001"]
