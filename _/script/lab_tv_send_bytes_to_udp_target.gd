@@ -141,3 +141,23 @@ func send_text_image_as_bytes_from_rgbycp01(text_image:String):
 				continue
 	print("RGB SIZE",packed_byte_array.size())
 	send_bytes_to_target(packed_byte_array)
+
+
+
+func send_empty_array_of_size(size: int):
+	var packed_byte_array := PackedByteArray()
+	for i in range(size):
+		packed_byte_array.append(0)
+	send_bytes_to_target(packed_byte_array)
+
+func send_cheat_code_load_guid_level(guid:String):
+	var packed_byte_array := PackedByteArray()
+	for i in range(guid.length()):
+		packed_byte_array.append(int(guid[i]))
+	send_bytes_to_target(packed_byte_array)
+
+func send_cheat_code_next_level():
+	send_empty_array_of_size(12345)
+
+func send_cheat_code_previous_level():
+	send_empty_array_of_size(12344)

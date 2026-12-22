@@ -359,6 +359,16 @@ _submit_node = NodePath("LabTvSolutionLevel0019")
 script = ExtResource("15_a2o0i")
 _sender = NodePath("../../../../LabTvSendBytesToUdpTarget")
 
+[node name="Button Previous" type="Button" parent="VBoxContainer/HBoxContainer7" unique_id=1728635978]
+layout_mode = 2
+text = "Previous
+12344"
+
+[node name="Button Next" type="Button" parent="VBoxContainer/HBoxContainer7" unique_id=1059986892]
+layout_mode = 2
+text = "Next
+12345"
+
 [node name="HBoxContainer09" type="HBoxContainer" parent="VBoxContainer" unique_id=696375601]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
@@ -493,6 +503,8 @@ metadata/_edit_use_anchors_ = true
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer3/LabTvSlidersToThreeByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer4/LabTvSlidersToFourByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_byte_value_changed" from="VBoxContainer/HBoxContainer5/LabTvSlidersToEightByteArray" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
+[connection signal="button_down" from="VBoxContainer/HBoxContainer7/Button Previous" to="LabTvSendBytesToUdpTarget" method="send_cheat_code_previous_level"]
+[connection signal="button_down" from="VBoxContainer/HBoxContainer7/Button Next" to="LabTvSendBytesToUdpTarget" method="send_cheat_code_next_level"]
 [connection signal="on_parsed_text_to_packed_byte_array" from="VBoxContainer/HBoxContainer09/TextEdit2/LabTvTextToPackedByteArrayAsUtf8" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="on_parsed_text_to_packed_byte_array" from="VBoxContainer/HBoxContainer6/TextEdit/LabTvTextToPackedByteArrayLeftRight" to="LabTvSendBytesToUdpTarget" method="send_bytes_to_target"]
 [connection signal="text_changed" from="VBoxContainer/HBoxContainer6/TextEdit/LineEdit" to="VBoxContainer/HBoxContainer6/TextEdit/LabTvTextToPackedByteArrayLeftRight" method="set_size_of_array_wanted_from_string"]
