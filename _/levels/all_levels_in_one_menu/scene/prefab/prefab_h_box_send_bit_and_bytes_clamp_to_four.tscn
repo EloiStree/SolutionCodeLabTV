@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dosmqfo0cw8g0"]
+
+[ext_resource type="Script" uid="uid://drca1fn8fkxsr" path="res://_/levels/all_levels_in_one_menu/script/2d/lab_tv_2d_four_bytes_buttons.gd" id="1_vrbfm"]
+[ext_resource type="PackedScene" uid="uid://bjr8dydl4y38p" path="res://_/levels/all_levels_in_one_menu/scene/prefab/prefab_panel_byte_buttons.tscn" id="2_yiefk"]
+
+[node name="HBoxSendBitAndBytesClampToFour" type="HBoxContainer" unique_id=198563815]
+
+[node name="Code" type="Node" parent="." unique_id=1816974892]
+
+[node name="LabTv2dFourBytesButtons" type="Node" parent="Code" unique_id=504357562 node_paths=PackedStringArray("_byte_button_0", "_byte_button_1", "_byte_button_2", "_byte_button_3", "_send_one_byte", "_send_two_byte", "_send_three_byte", "_send_four_byte")]
+script = ExtResource("1_vrbfm")
+_byte_button_0 = NodePath("../../Panel Byte Buttons/Node/LabTV2dByteButtons")
+_byte_button_1 = NodePath("../../Panel Byte Buttons2/Node/LabTV2dByteButtons")
+_byte_button_2 = NodePath("../../Panel Byte Buttons3/Node/LabTV2dByteButtons")
+_byte_button_3 = NodePath("../../Panel Byte Buttons4/Node/LabTV2dByteButtons")
+_send_one_byte = NodePath("../../Panel Byte Buttons/HBoxContainer/Button Send For Bytes Group")
+_send_two_byte = NodePath("../../Panel Byte Buttons2/HBoxContainer/Button Send For Bytes Group")
+_send_three_byte = NodePath("../../Panel Byte Buttons3/HBoxContainer/Button Send For Bytes Group")
+_send_four_byte = NodePath("../../Panel Byte Buttons4/HBoxContainer/Button Send For Bytes Group")
+metadata/_custom_type_script = "uid://drca1fn8fkxsr"
+
+[node name="Label" type="Label" parent="." unique_id=361813351]
+layout_mode = 2
+text = "Byte:"
+
+[node name="Panel Byte Buttons" parent="." unique_id=1188979725 instance=ExtResource("2_yiefk")]
+layout_mode = 2
+
+[node name="Panel Byte Buttons2" parent="." unique_id=475689248 instance=ExtResource("2_yiefk")]
+layout_mode = 2
+
+[node name="Panel Byte Buttons3" parent="." unique_id=554003947 instance=ExtResource("2_yiefk")]
+layout_mode = 2
+
+[node name="Panel Byte Buttons4" parent="." unique_id=1074369748 instance=ExtResource("2_yiefk")]
+layout_mode = 2
+
+[editable path="Panel Byte Buttons"]
+[editable path="Panel Byte Buttons/HBoxContainer/BitButton"]
+[editable path="Panel Byte Buttons/HBoxContainer/BitButton2"]
+[editable path="Panel Byte Buttons/HBoxContainer/BitButton3"]
+[editable path="Panel Byte Buttons/HBoxContainer/BitButton4"]
+[editable path="Panel Byte Buttons/HBoxContainer/BitButton5"]
+[editable path="Panel Byte Buttons/HBoxContainer/BitButton6"]
+[editable path="Panel Byte Buttons/HBoxContainer/BitButton7"]
+[editable path="Panel Byte Buttons2"]
+[editable path="Panel Byte Buttons2/HBoxContainer/BitButton"]
+[editable path="Panel Byte Buttons2/HBoxContainer/BitButton2"]
+[editable path="Panel Byte Buttons2/HBoxContainer/BitButton3"]
+[editable path="Panel Byte Buttons2/HBoxContainer/BitButton4"]
+[editable path="Panel Byte Buttons2/HBoxContainer/BitButton5"]
+[editable path="Panel Byte Buttons2/HBoxContainer/BitButton6"]
+[editable path="Panel Byte Buttons2/HBoxContainer/BitButton7"]
+[editable path="Panel Byte Buttons3"]
+[editable path="Panel Byte Buttons3/HBoxContainer/BitButton"]
+[editable path="Panel Byte Buttons3/HBoxContainer/BitButton2"]
+[editable path="Panel Byte Buttons3/HBoxContainer/BitButton3"]
+[editable path="Panel Byte Buttons3/HBoxContainer/BitButton4"]
+[editable path="Panel Byte Buttons3/HBoxContainer/BitButton5"]
+[editable path="Panel Byte Buttons3/HBoxContainer/BitButton6"]
+[editable path="Panel Byte Buttons3/HBoxContainer/BitButton7"]
+[editable path="Panel Byte Buttons4"]
+[editable path="Panel Byte Buttons4/HBoxContainer/BitButton"]
+[editable path="Panel Byte Buttons4/HBoxContainer/BitButton2"]
+[editable path="Panel Byte Buttons4/HBoxContainer/BitButton3"]
+[editable path="Panel Byte Buttons4/HBoxContainer/BitButton4"]
+[editable path="Panel Byte Buttons4/HBoxContainer/BitButton5"]
+[editable path="Panel Byte Buttons4/HBoxContainer/BitButton6"]
+[editable path="Panel Byte Buttons4/HBoxContainer/BitButton7"]

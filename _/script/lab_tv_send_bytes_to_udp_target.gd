@@ -40,6 +40,53 @@ func set_target_and_port(ipv4: String = "", port: int = -1) -> void:
 			% [_target_ipv4, _target_port, error_string(error)]
 		)
 
+func send_a_integer_as_one_unsigned_byte(value:int):
+	var byte:PackedByteArray= PackedByteArray()
+	byte.append(value)
+	send_bytes_to_target(byte)
+
+func send_a_byte_as_true():
+	send_a_byte_to_target(1)
+func send_a_byte_as_false():
+	send_a_byte_to_target(0)
+	
+func send_a_four_byte_float_32(value: float) -> void:
+	var pack := PackedByteArray()
+	pack.resize(4)
+	pack.encode_float(0, value)
+	send_bytes_to_target(pack)
+	
+func send_a_four_byte_signed_integer_32(value: int) -> void:
+	var pack := PackedByteArray()
+	pack.resize(4)
+	pack.encode_s32(0, value)
+	send_bytes_to_target(pack)
+
+func send_a_four_byte_unsigned_integer_32(value: int) -> void:
+	var pack := PackedByteArray()
+	pack.resize(4)
+	pack.encode_u32(0, value)
+	send_bytes_to_target(pack)
+	
+func send_a_eight_byte_signed_integer_64(value: int) -> void:
+	var pack := PackedByteArray()
+	pack.resize(8)
+	pack.encode_s64(0, value)
+	send_bytes_to_target(pack)
+
+func send_a_eight_byte_unsigned_integer_64(value: int) -> void:
+	var pack := PackedByteArray()
+	pack.resize(8)
+	pack.encode_u64(0, value)
+	send_bytes_to_target(pack)
+	
+
+func send_a_byte_as_boolean(value:bool):
+	if value:
+		send_a_byte_as_true()
+	else:
+		send_a_byte_as_false()
+	
 func send_a_byte_to_target(value: int) -> void:
 	send_bytes_to_target(PackedByteArray([value & 0xFF]))
 

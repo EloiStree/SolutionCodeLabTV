@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://13itqstfqr11"]
+
+[ext_resource type="Script" uid="uid://bl8gah78j2xtr" path="res://_/levels/all_levels_in_one_menu/script/2d/lab_tv_2d_bit_button.gd" id="1_ejopu"]
+
+[node name="BitButton" type="Button" unique_id=1284163506]
+text = "1"
+
+[node name="Code" type="Node" parent="." unique_id=1929885767]
+
+[node name="LabTV2DBitButton" type="Node" parent="Code" unique_id=1198376061 node_paths=PackedStringArray("_linked_button")]
+script = ExtResource("1_ejopu")
+_linked_button = NodePath("../..")
+metadata/_custom_type_script = "uid://bl8gah78j2xtr"

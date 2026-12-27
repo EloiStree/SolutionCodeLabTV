@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bjr8dydl4y38p"]
+
+[ext_resource type="Script" uid="uid://ba7qi7d2puq2q" path="res://_/levels/all_levels_in_one_menu/script/2d/lab_tv_2d_byte_buttons.gd" id="1_j5f5m"]
+[ext_resource type="PackedScene" uid="uid://13itqstfqr11" path="res://_/levels/all_levels_in_one_menu/scene/prefab/prefab_bit_button.tscn" id="1_j5rsi"]
+
+[node name="Panel Byte Buttons" type="Panel" unique_id=1188979725]
+custom_minimum_size = Vector2(220, 40)
+scale = Vector2(0.99878937, 0.9986434)
+
+[node name="Node" type="Node" parent="." unique_id=1291757776]
+
+[node name="LabTV2dByteButtons" type="Node" parent="Node" unique_id=993921277 node_paths=PackedStringArray("_bit_0", "_bit_1", "_bit_2", "_bit_3", "_bit_4", "_bit_5", "_bit_6", "_bit_7", "_byte_int_value_debug")]
+script = ExtResource("1_j5f5m")
+_bit_0 = NodePath("../../HBoxContainer/BitButton/Code/LabTV2DBitButton")
+_bit_1 = NodePath("../../HBoxContainer/BitButton2/Code/LabTV2DBitButton")
+_bit_2 = NodePath("../../HBoxContainer/BitButton3/Code/LabTV2DBitButton")
+_bit_3 = NodePath("../../HBoxContainer/BitButton4/Code/LabTV2DBitButton")
+_bit_4 = NodePath("../../HBoxContainer/BitButton4/Code/LabTV2DBitButton")
+_bit_5 = NodePath("../../HBoxContainer/BitButton5/Code/LabTV2DBitButton")
+_bit_6 = NodePath("../../HBoxContainer/BitButton6/Code/LabTV2DBitButton")
+_bit_7 = NodePath("../../HBoxContainer/BitButton7/Code/LabTV2DBitButton")
+_byte_int_value_debug = NodePath("../../HBoxContainer/Label")
+metadata/_custom_type_script = "uid://ba7qi7d2puq2q"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=876123288]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BitButton" parent="HBoxContainer" unique_id=1284163506 instance=ExtResource("1_j5rsi")]
+layout_mode = 2
+
+[node name="BitButton2" parent="HBoxContainer" unique_id=2123875646 instance=ExtResource("1_j5rsi")]
+layout_mode = 2
+
+[node name="BitButton3" parent="HBoxContainer" unique_id=1339687581 instance=ExtResource("1_j5rsi")]
+layout_mode = 2
+
+[node name="BitButton4" parent="HBoxContainer" unique_id=2110469316 instance=ExtResource("1_j5rsi")]
+layout_mode = 2
+
+[node name="BitButton5" parent="HBoxContainer" unique_id=831931976 instance=ExtResource("1_j5rsi")]
+layout_mode = 2
+
+[node name="BitButton6" parent="HBoxContainer" unique_id=913323351 instance=ExtResource("1_j5rsi")]
+layout_mode = 2
+
+[node name="BitButton7" parent="HBoxContainer" unique_id=165995888 instance=ExtResource("1_j5rsi")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1993284698]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+text = "255"
+
+[node name="Button Send For Bytes Group" type="Button" parent="HBoxContainer" unique_id=1838573892]
+layout_mode = 2
+text = "⬆️"
+
+[editable path="HBoxContainer/BitButton"]
+[editable path="HBoxContainer/BitButton2"]
+[editable path="HBoxContainer/BitButton3"]
+[editable path="HBoxContainer/BitButton4"]
+[editable path="HBoxContainer/BitButton5"]
+[editable path="HBoxContainer/BitButton6"]
+[editable path="HBoxContainer/BitButton7"]
